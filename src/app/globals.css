@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "@fontsource-variable/mona-sans/wdth.css";
+
+@theme {
+  --color-ink: #050507;
+  --color-graphite: #0c0d11;
+  --color-plate: #15171d;
+  --color-line: #262932;
+  --color-silver: #d3d8e3;
+  --color-mute: #949baa;
+  --color-volt: #3d7bff;
+  --color-violet: #9a5cff;
+  --color-alert: #ff8f8f;
+  --font-sans: "Mona Sans Variable", system-ui, sans-serif;
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-silver);
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    color: #fff;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"],
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-volt);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-volt);
+    color: #fff;
+  }
+}
+
+/* Display type runs on the font's width axis instead of a second typeface. */
+@utility type-wide {
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+}
+@utility type-hero {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+}
+@utility type-title {
+  font-stretch: 118%;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+@utility shell {
+  width: 100%;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* The studio sweep every product photo sits on. */
+@utility stage {
+  background: radial-gradient(70% 55% at 50% 68%, #23262f 0%, #13151a 48%, var(--color-graphite) 100%);
+}
+@utility glass {
+  background: rgb(10 11 15 / 0.72);
+  backdrop-filter: blur(22px) saturate(1.5);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: #3a3e4a transparent;
+}
+
+.char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.02em 0.06em;
+  margin: -0.08em -0.02em -0.06em;
+}
+.char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Thin line of light that runs under a control on hover. */
+.seam {
+  position: relative;
+}
+.seam::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-volt), var(--color-violet));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-lux);
+}
+.seam:hover::after,
+.seam:focus-visible::after,
+.seam[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* CSS-only carousel, used when WebGL is unavailable. */
+.ring-item {
+  --card: clamp(170px, min(26vw, 36svh), 360px);
+  --turn: calc(var(--angle, 0deg) + var(--slot));
+  --front: cos(var(--turn));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card);
+  aspect-ratio: 1;
+  margin: calc(var(--card) / -2) 0 0 calc(var(--card) / -2);
+  transform: rotateY(var(--turn)) translateZ(clamp(230px, 34vw, 560px)) rotateY(calc(var(--turn) * -0.75))
+    scale(calc(0.86 + 0.24 * var(--front)));
+  opacity: calc(0.12 + 0.88 * max(0, var(--front)));
+  z-index: calc(round(var(--front) * 50));
+}
+
+/* Collection panels: each has its own light. */
+@keyframes sonar {
+  from {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-60%);
+  }
+  to {
+    transform: translateX(160%);
+  }
+}
+
+.range-input {
+  pointer-events: none;
+  appearance: none;
+  background: transparent;
+}
+.range-input::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 5px solid var(--color-volt);
+  cursor: grab;
+}
+.range-input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  border: 5px solid var(--color-volt);
+  cursor: grab;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
